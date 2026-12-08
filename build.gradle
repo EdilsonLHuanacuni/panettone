@@ -11,6 +11,10 @@ group = mod_group_id
 
 repositories {
     mavenLocal()
+    maven {
+        name = 'ParchmentMC'
+        url = 'https://parchmentmc.org'
+    }
     maven { url = "https://maven.blamejared.com" }
     maven { url = "https://cursemaven.com" }
 }
