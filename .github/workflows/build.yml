@@ -15,20 +15,19 @@ jobs:
       - name: Descargar código del repositorio
         uses: actions/checkout@v4
 
-      - name: Configurar Java 21 (Necesario para Minecraft 1.21.1)
+      - name: Configurar Java 21
         uses: actions/setup-java@v4
         with:
           java-version: '21'
           distribution: 'temurin'
 
-      - name: Dar permisos de ejecución a Gradle
-        run: chmod +x gradlew
-
-      - name: Configurar caché de Gradle
+      - name: Instalar Gradle 8.8
         uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: '8.8'
 
       - name: Compilar el mod (.jar)
-        run: ./gradlew build
+        run: gradle build --stacktrace
 
       - name: Subir el archivo .jar compilado
         uses: actions/upload-artifact@v4
